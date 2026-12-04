@@ -4,6 +4,8 @@ import re, json, numpy as np, soundfile as sf
 from kokoro import KPipeline
 
 SR = 24000
+import sys
+ONLY = int(sys.argv[1]) if len(sys.argv) > 1 else None   # regenerate one beat only → audio/voice_b<N>.wav
 src = open('script.md', encoding='utf-8').read().split('\n')
 pipe = KPipeline(lang_code='a')
 out, marks, paras = [], [], []
@@ -29,6 +31,7 @@ for line in src:
     m = re.match(r'## (\d+)', line)
     if m: flush(); beat = int(m.group(1)); marks.append(dict(beat=beat, t=round(t, 2))); continue
     if beat is None: continue
+    if ONLY is not None and beat != ONLY: continue
     s = line.strip()
     if not s: flush(); continue
     pm = re.match(r'\[\[pause (\d+)\]\]', s)
@@ -37,6 +40,7 @@ for line in src:
     block.append(s)
 flush()
 
+if ONLY is not None: flush(); sf.write(f'audio/voice_b{ONLY}.wav', np.concatenate(out), SR); json.dump(dict(dur=round(t, 2), paras=paras), open(f'audio/timings_b{ONLY}.json', 'w'), indent=1); sys.exit()
 sf.write('audio/voice.wav', np.concatenate(out), SR)
 json.dump(dict(dur=round(t, 2), marks=marks, paras=paras), open('audio/timings.json', 'w'), indent=1)
 print('voice', round(t / 60, 2), 'min')

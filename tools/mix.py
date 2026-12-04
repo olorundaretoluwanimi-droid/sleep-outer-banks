@@ -19,7 +19,15 @@ def circ(x, n):   # make a filtered noise loop seamless: filter 3 copies, keep t
 
 # ——— voice + intro ———
 tm = json.load(open('audio/timings.json'))
-v, vsr = sf.read('audio/voice.wav', dtype='float32'); v = resample_poly(v, SR, vsr).astype(np.float32)
+v, vsr = sf.read('audio/voice.wav', dtype='float32')
+import os
+if os.path.exists('audio/voice_b0.wav'):   # splice in the redone welcome (beat 0) and shift every later time
+    v0, _ = sf.read('audio/voice_b0.wav', dtype='float32'); t0j = json.load(open('audio/timings_b0.json'))
+    b1 = next(x['t'] for x in tm['marks'] if x.get('beat') == 1); d = len(v0) / vsr - b1
+    v = np.concatenate([v0, v[int(b1 * vsr):]])
+    tm['marks'] = [dict(x, t=round(x['t'] + d, 2)) for x in tm['marks'] if x.get('beat', 0) >= 1] + [dict(beat=0, t=0.0)]
+    tm['paras'] = t0j['paras'] + [dict(p, a=round(p['a'] + d, 2), b=round(p['b'] + d, 2)) for p in tm['paras'] if p['beat'] >= 1]
+v = resample_poly(v, SR, vsr).astype(np.float32)
 it, isr = sf.read('audio/intro.wav', dtype='float32')
 if it.ndim > 1: it = it.mean(1)
 it = resample_poly(it, SR, isr).astype(np.float32)

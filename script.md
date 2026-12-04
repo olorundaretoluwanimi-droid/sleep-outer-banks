@@ -1,16 +1,14 @@
 # A Stormy Night in a 1950s Outer Banks Beach Cottage
 
-Voice: Kokoro af_nicole, speed 0.8. A blank line is a pause. `[[pause N]]` adds N extra seconds of silence. `[[CHANNEL TAG]]` is where the channel tag goes.
+Voice: Kokoro af_nicole, speed 0.8. A blank line is a pause. `[[pause N]]` adds N extra seconds of silence. The channel intro (audio/intro.wav) plays before the welcome.
 
 ## 0 · Welcome
 
-Hello, and welcome. Tonight we're going somewhere quiet.
+Tonight, we're going somewhere quiet.
 
 We're on the Outer Banks of North Carolina, a long, thin ribbon of sand between the ocean and the sounds. It's early December, in the year nineteen fifty-two. The summer people went home months ago. A storm is coming in off the sea tonight, but you won't be out in it. You'll be somewhere small, and dry, and warm.
 
-So let your shoulders drop. Let your hands rest wherever they are. There's nothing you need to do now except listen.
-
-[[CHANNEL TAG]]
+So let your shoulders drop. Let your hands rest wherever they are, and listen to the rain.
 
 [[pause 3]]
 
