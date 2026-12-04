@@ -96,7 +96,7 @@ export function outside(E) {
     const PZ = -.07, DX = .07;
     const wall = S.add(sheet({ U, w: .5, h: .3, x: 0, y: .02, z: PZ - .012, trans: .1, glow: 2.2, glowCol: '#ffc477', ppm: 4200, glowRes: 1,
       draw: x => { x.fillStyle = PAPER; x.fillRect(-.25, -.08, .5, .25);
-        cut(x, () => { x.lineWidth = .0007; for (let yy = -.07; yy < .17; yy += .011) { x.beginPath(); x.moveTo(-.25, yy); x.lineTo(.25, yy); x.stroke(); const R = mulberry(Math.round(yy * 1000) + 99); for (let u = -.25; u < .25; u += .012 + R() * .01) { x.beginPath(); x.moveTo(u, yy); x.lineTo(u, yy + .011); x.stroke(); } } x.fillRect(-.06, .0, .05, .055); });
+        cut(x, () => { x.lineWidth = .0007; for (let yy = -.07; yy < .17; yy += .008) { x.beginPath(); x.moveTo(-.25, yy); x.lineTo(.25, yy); x.stroke(); const R = mulberry(Math.round(yy * 1000) + 99); for (let u = -.25 + R() * .01; u < .25; u += .006 + R() * .009) { x.beginPath(); x.moveTo(u, yy); x.lineTo(u, yy + .008); x.stroke(); } } x.fillRect(-.06, .0, .05, .055); });
         x.save(); x.fillStyle = '#c8a070'; x.fillRect(DX, -.08, .045, .095); x.restore(); },
       glowDraw: g => { g.fillStyle = '#000'; g.fillRect(-.25, -.15, .5, .3); g.fillStyle = '#fff'; g.fillRect(DX, -.1, .045, .095); } }));
     const frame = S.add(sheet({ U, w: .08, h: .08, x: -.035, y: .047, z: PZ - .011, trans: .05, ppm: 9000, draw: x => { x.strokeStyle = PAPER; x.lineWidth = .003; x.strokeRect(-.025, -.0275, .05, .055); x.fillStyle = PAPER; x.fillRect(-.0012, -.0275, .0024, .055); } }));
@@ -155,7 +155,7 @@ export function outside(E) {
 function flames(x, col) {   // a low bed of soft, rounded tongues of flame, the middle ones tallest
   x.fillStyle = col; const R = mulberry(4);
   for (let i = 0; i < 7; i++) { const u = -.018 + i * .006 + (R() - .5) * .002, h = .01 + .014 * Math.sin(Math.PI * (i + .5) / 7) + R() * .004, w = .0045 + R() * .0015;
-    x.beginPath(); x.moveTo(u, -.018 + h); x.bezierCurveTo(u + w * .3, -.018 + h * .6, u + w * 1.1, -.018 + h * .3, u + w * .7, -.02); x.lineTo(u - w * .7, -.02); x.bezierCurveTo(u - w * 1.1, -.018 + h * .3, u - w * .3, -.018 + h * .6, u, -.018 + h); x.fill(); }
+    x.beginPath(); x.ellipse(u, -.02 + h * .45, w, h * .55, 0, 0, TAU); x.fill(); }
 }
 export function inside(E) {
   const S = stage({ light: [-.12, -.06, -.1], lightR: .2, lightCol: '#ffb870', key: .5, keyCol: '#ffd8b0', amb: .14, ambCol: '#5a4030', floor: .22, keyPos: [-.05, .3, .3], keyTarget: [0, -.03, -.09], keyAngle: 1.1 });
